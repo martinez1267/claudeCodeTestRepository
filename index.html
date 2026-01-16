@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional computer building, 3D printing, and IT services. Custom builds, repairs, and technical solutions.">
+    <title>Martinez Tech Solutions | Custom PC Building & IT Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVIGATION BAR: Fixed header that stays at top when scrolling -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>Martinez<span class="highlight">Tech</span></h1>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#social" class="nav-link">Social Media</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION: First thing visitors see -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h2 class="hero-title">Building Technology Solutions</h2>
+            <p class="hero-subtitle">Custom PC Builds | 3D Printing Services | Professional IT Support</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Explore Services</a>
+                <a href="#portfolio" class="btn btn-secondary">View Portfolio</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION: What you offer -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Services</h2>
+            <p class="section-subtitle">Comprehensive technology solutions tailored to your needs</p>
+
+            <div class="services-grid">
+                <!-- Service Card 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Custom PC Building</h3>
+                    <p>High-performance custom computers built to your exact specifications. Gaming rigs, workstations, or budget builds - we do it all.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Component selection & consultation</li>
+                        <li><i class="fas fa-check"></i> Professional assembly & testing</li>
+                        <li><i class="fas fa-check"></i> Cable management & optimization</li>
+                        <li><i class="fas fa-check"></i> Performance benchmarking</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>3D Printing Services</h3>
+                    <p>Bring your ideas to life with professional 3D printing. From prototypes to custom parts and artistic creations.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Custom design & modeling</li>
+                        <li><i class="fas fa-check"></i> Multiple material options</li>
+                        <li><i class="fas fa-check"></i> Rapid prototyping</li>
+                        <li><i class="fas fa-check"></i> Post-processing & finishing</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>IT Services</h3>
+                    <p>Comprehensive IT support for home and small business. Troubleshooting, upgrades, maintenance, and consulting.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Hardware repair & upgrades</li>
+                        <li><i class="fas fa-check"></i> Software installation & optimization</li>
+                        <li><i class="fas fa-check"></i> Network setup & troubleshooting</li>
+                        <li><i class="fas fa-check"></i> Data recovery & backup solutions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION: Your work and programming projects -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">Portfolio</h2>
+            <p class="section-subtitle">Showcasing my technical work and programming projects</p>
+
+            <!-- Filter buttons -->
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="builds">PC Builds</button>
+                <button class="filter-btn" data-filter="prints">3D Prints</button>
+                <button class="filter-btn" data-filter="code">Programming</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="portfolio-grid" id="portfolioGrid">
+                <!-- Portfolio items will be dynamically added here via JavaScript -->
+                <!-- For now, let's add some placeholder cards -->
+                <div class="portfolio-item" data-category="builds">
+                    <div class="portfolio-image">
+                        <img src="https://via.placeholder.com/400x300/667eea/ffffff?text=Gaming+PC+Build" alt="Gaming PC Build">
+                        <div class="portfolio-overlay">
+                            <h3>High-End Gaming PC</h3>
+                            <p>RTX 4080 | i9-13900K | Custom Water Cooling</p>
+                            <button class="btn-view-details">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="prints">
+                    <div class="portfolio-image">
+                        <img src="https://via.placeholder.com/400x300/f093fb/ffffff?text=3D+Print+Project" alt="3D Print">
+                        <div class="portfolio-overlay">
+                            <h3>Custom Enclosure</h3>
+                            <p>Precision printed with PLA+ material</p>
+                            <button class="btn-view-details">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="code">
+                    <div class="portfolio-image">
+                        <img src="https://via.placeholder.com/400x300/4facfe/ffffff?text=Web+Development" alt="Programming Project">
+                        <div class="portfolio-overlay">
+                            <h3>Web Application</h3>
+                            <p>Full-stack project with modern technologies</p>
+                            <button class="btn-view-details">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="builds">
+                    <div class="portfolio-image">
+                        <img src="https://via.placeholder.com/400x300/667eea/ffffff?text=Workstation+Build" alt="Workstation">
+                        <div class="portfolio-overlay">
+                            <h3>Professional Workstation</h3>
+                            <p>Content creation powerhouse</p>
+                            <button class="btn-view-details">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="prints">
+                    <div class="portfolio-image">
+                        <img src="https://via.placeholder.com/400x300/f093fb/ffffff?text=Functional+Print" alt="Functional 3D Print">
+                        <div class="portfolio-overlay">
+                            <h3>Mechanical Part</h3>
+                            <p>Custom designed replacement component</p>
+                            <button class="btn-view-details">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="code">
+                    <div class="portfolio-image">
+                        <img src="https://via.placeholder.com/400x300/4facfe/ffffff?text=Automation+Script" alt="Automation">
+                        <div class="portfolio-overlay">
+                            <h3>Automation Tool</h3>
+                            <p>Python script for workflow optimization</p>
+                            <button class="btn-view-details">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL MEDIA SECTION: Latest content from your platforms -->
+    <section id="social" class="social-media">
+        <div class="container">
+            <h2 class="section-title">Latest Content</h2>
+            <p class="section-subtitle">Follow my journey across social platforms</p>
+
+            <div class="social-grid">
+                <!-- YouTube Section -->
+                <div class="social-card youtube-card">
+                    <div class="social-header">
+                        <i class="fab fa-youtube"></i>
+                        <h3>Latest Videos</h3>
+                    </div>
+                    <div class="social-content" id="youtubeContent">
+                        <p class="loading-text">Loading latest videos...</p>
+                        <!-- Videos will be loaded dynamically -->
+                    </div>
+                    <a href="#" class="social-link" id="youtubeLink" target="_blank">
+                        Visit Channel <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Instagram/TikTok Section -->
+                <div class="social-card instagram-card">
+                    <div class="social-header">
+                        <i class="fab fa-instagram"></i>
+                        <h3>Latest Posts</h3>
+                    </div>
+                    <div class="social-content" id="instagramContent">
+                        <p class="loading-text">Loading latest posts...</p>
+                        <!-- Posts will be loaded dynamically -->
+                    </div>
+                    <a href="#" class="social-link" id="instagramLink" target="_blank">
+                        Follow Me <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Twitter/X Section -->
+                <div class="social-card twitter-card">
+                    <div class="social-header">
+                        <i class="fab fa-twitter"></i>
+                        <h3>Latest Updates</h3>
+                    </div>
+                    <div class="social-content" id="twitterContent">
+                        <p class="loading-text">Loading latest tweets...</p>
+                        <!-- Tweets will be loaded dynamically -->
+                    </div>
+                    <a href="#" class="social-link" id="twitterLink" target="_blank">
+                        Follow <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Social Media Links Bar -->
+            <div class="social-links">
+                <a href="#" class="social-icon youtube" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="social-icon instagram" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-icon twitter" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-icon tiktok" title="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="#" class="social-icon github" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION: How to reach you -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Ready to start your project? Let's discuss your needs</p>
+
+            <div class="contact-wrapper">
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Your name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service Interest</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a service</option>
+                                <option value="pc-building">Custom PC Building</option>
+                                <option value="3d-printing">3D Printing</option>
+                                <option value="it-services">IT Services</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                    <div id="formMessage" class="form-message"></div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>contact@martineztech.com</p>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-phone"></i>
+                        <h3>Phone</h3>
+                        <p>Available upon request</p>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Response Time</h3>
+                        <p>Usually within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Martinez<span class="highlight">Tech</span></h3>
+                    <p>Professional technology solutions for your business and personal needs.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#social">Social Media</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">PC Building</a></li>
+                        <li><a href="#services">3D Printing</a></li>
+                        <li><a href="#services">IT Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 MartinezTech. Built with passion and precision.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
