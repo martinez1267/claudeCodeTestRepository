@@ -20,10 +20,15 @@ desktop.ini
 .env.local
 .env.production
 
-# Dependencies (if you add npm later)
+# Dependencies
 node_modules/
 package-lock.json
 yarn.lock
+
+# Database (contains customer data - never commit)
+*.db
+*.db-shm
+*.db-wal
 
 # Build outputs (if you add build tools later)
 dist/

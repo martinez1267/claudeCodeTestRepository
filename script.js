@@ -105,44 +105,57 @@ function initPortfolioFilters() {
 
 // ===================================
 // CONTACT FORM HANDLING
-// This demonstrates form validation and event prevention
+// Submits to the local server, which saves to the database
+// and sends an SMS notification to the owner.
 // ===================================
 function initContactForm() {
     const contactForm = document.getElementById('contactForm');
-    const formMessage = document.getElementById('formMessage');
+    const submitBtn   = contactForm.querySelector('button[type="submit"]');
 
-    contactForm.addEventListener('submit', function(event) {
-        // PREVENT DEFAULT: Stop form from actually submitting (for now)
+    contactForm.addEventListener('submit', async function(event) {
         event.preventDefault();
 
-        // GET FORM DATA: Extract values from form inputs
         const formData = {
-            name: document.getElementById('name').value,
-            email: document.getElementById('email').value,
+            name:    document.getElementById('name').value.trim(),
+            email:   document.getElementById('email').value.trim(),
+            phone:   document.getElementById('phone').value.trim(),
             service: document.getElementById('service').value,
-            message: document.getElementById('message').value
+            message: document.getElementById('message').value.trim()
         };
 
-        // VALIDATION: Check if fields are filled
-        if (validateForm(formData)) {
-            // SIMULATE FORM SUBMISSION
-            // In real application, you'd send this to a server
-            console.log('📧 Form submitted with data:', formData);
+        if (!validateForm(formData)) {
+            showFormMessage('error', 'Please fill out all required fields correctly.');
+            return;
+        }
 
-            // Show success message
-            showFormMessage('success', 'Thank you! Your message has been sent successfully.');
+        // Disable button while sending
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
 
-            // RESET FORM: Clear all inputs
-            contactForm.reset();
+        try {
+            const response = await fetch('/api/tickets', {
+                method:  'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body:    JSON.stringify(formData)
+            });
 
-            // In real application, you might do:
-            // sendToServer(formData);
-        } else {
-            showFormMessage('error', 'Please fill out all fields correctly.');
+            const data = await response.json();
+
+            if (response.ok) {
+                showFormMessage('success', "Thank you! Your request has been received. We'll be in touch soon!");
+                contactForm.reset();
+            } else {
+                showFormMessage('error', data.error || 'Something went wrong. Please try again.');
+            }
+        } catch (err) {
+            showFormMessage('error', 'Unable to send message. Please check your connection and try again.');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
         }
     });
 
-    console.log('✅ Contact form initialized');
+    console.log('Contact form initialized');
 }
 
 // HELPER FUNCTION: Validate form data

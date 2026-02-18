@@ -934,3 +934,27 @@ section {
         padding: var(--spacing-lg) 0;
     }
 }
+
+/* ============================================================
+   PORTAL / CRM ADDITIONS
+   ============================================================ */
+
+/* "Optional" label hint in contact form */
+.optional {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: 400;
+}
+
+/* Portal nav link */
+.nav-link-portal {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+}
+
+.nav-link-portal i {
+    -webkit-text-fill-color: var(--color-primary);
+}
