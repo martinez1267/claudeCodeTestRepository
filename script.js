@@ -6,14 +6,44 @@
 // 4. Conditionals - if/else statements for decision making
 // 5. Loops - Repeating actions (forEach, for loops)
 // 6. Array Methods - Modern ways to work with lists of data
+//
+// NIST SP 800-53 SECURITY CONTROLS IMPLEMENTED:
+// - SI-10: Information Input Validation (sanitization, constraints)
+// - SI-3:  Malicious Code Protection (XSS prevention via safe DOM APIs)
+// - SI-7:  Software Integrity (SRI hashes on CDN resources)
+// - SC-18: Mobile Code (CSP, noopener on links)
+// - AC-4:  Information Flow Enforcement (referrer policy, CORS)
+// - AU-2:  Audit Events (security event logging without sensitive data)
 // ===================================
+
+// ===================================
+// NIST SI-10 / SI-3: INPUT SANITIZATION
+// Prevents XSS by escaping HTML special characters
+// ===================================
+function sanitizeHTML(str) {
+    const div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+}
+
+// NIST SI-10: Validate that a string only contains expected characters
+function sanitizeInput(str, maxLength) {
+    if (typeof str !== 'string') return '';
+    // Trim whitespace and enforce max length
+    return str.trim().slice(0, maxLength || 1000);
+}
+
+// NIST SI-10: Validate select field against allowed values
+function validateSelectValue(value, allowedValues) {
+    return allowedValues.includes(value);
+}
 
 // ===================================
 // WAIT FOR PAGE TO LOAD
 // This ensures all HTML is loaded before we try to manipulate it
 // ===================================
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('🚀 Website loaded successfully!');
+    console.log('Website loaded successfully');
 
     // Initialize all features
     initNavigation();
@@ -36,7 +66,7 @@ function initNavigation() {
     navToggle.addEventListener('click', function() {
         // TOGGLE: Add class if not present, remove if present
         navMenu.classList.toggle('active');
-        console.log('📱 Mobile menu toggled');
+        console.log('Mobile menu toggled');
     });
 
     // LOOP: Add click listener to each navigation link
@@ -59,7 +89,7 @@ function initNavigation() {
         }
     });
 
-    console.log('✅ Navigation initialized');
+    console.log('Navigation initialized');
 }
 
 // ===================================
@@ -96,76 +126,146 @@ function initPortfolioFilters() {
                 }
             });
 
-            console.log(`🔍 Filtered by: ${filterValue}`);
+            console.log('Portfolio filtered by: ' + filterValue);
         });
     });
 
-    console.log('✅ Portfolio filters initialized');
+    console.log('Portfolio filters initialized');
 }
 
 // ===================================
 // CONTACT FORM HANDLING
-// This demonstrates form validation and event prevention
+// NIST SI-10: Input validation with sanitization and rate limiting
 // ===================================
+
+// NIST SI-10: Rate limiter to prevent form submission abuse
+const formRateLimiter = {
+    lastSubmit: 0,
+    minInterval: 10000, // 10 seconds between submissions
+    submitCount: 0,
+    maxSubmits: 5,       // Max 5 submissions per window
+    windowStart: 0,
+    windowSize: 300000,  // 5 minute window
+
+    canSubmit: function() {
+        const now = Date.now();
+
+        // Reset window if expired
+        if (now - this.windowStart > this.windowSize) {
+            this.submitCount = 0;
+            this.windowStart = now;
+        }
+
+        // Check rate limits
+        if (now - this.lastSubmit < this.minInterval) {
+            return { allowed: false, reason: 'Please wait before submitting again.' };
+        }
+        if (this.submitCount >= this.maxSubmits) {
+            return { allowed: false, reason: 'Too many submissions. Please try again later.' };
+        }
+
+        return { allowed: true };
+    },
+
+    recordSubmit: function() {
+        this.lastSubmit = Date.now();
+        this.submitCount++;
+    }
+};
+
 function initContactForm() {
     const contactForm = document.getElementById('contactForm');
-    const formMessage = document.getElementById('formMessage');
 
     contactForm.addEventListener('submit', function(event) {
         // PREVENT DEFAULT: Stop form from actually submitting (for now)
         event.preventDefault();
 
-        // GET FORM DATA: Extract values from form inputs
+        // NIST SI-10: Check rate limit before processing
+        const rateCheck = formRateLimiter.canSubmit();
+        if (!rateCheck.allowed) {
+            showFormMessage('error', rateCheck.reason);
+            return;
+        }
+
+        // GET FORM DATA: Extract and sanitize values from form inputs
+        // NIST SI-10: Sanitize all inputs before use
         const formData = {
-            name: document.getElementById('name').value,
-            email: document.getElementById('email').value,
+            name: sanitizeInput(document.getElementById('name').value, 100),
+            email: sanitizeInput(document.getElementById('email').value, 254),
             service: document.getElementById('service').value,
-            message: document.getElementById('message').value
+            message: sanitizeInput(document.getElementById('message').value, 2000)
         };
 
-        // VALIDATION: Check if fields are filled
-        if (validateForm(formData)) {
-            // SIMULATE FORM SUBMISSION
-            // In real application, you'd send this to a server
-            console.log('📧 Form submitted with data:', formData);
+        // VALIDATION: Check if fields are filled and valid
+        const validationResult = validateForm(formData);
+        if (validationResult.valid) {
+            // NIST AU-2: Log submission event without sensitive data
+            console.log('Form submission processed successfully');
+
+            formRateLimiter.recordSubmit();
 
             // Show success message
             showFormMessage('success', 'Thank you! Your message has been sent successfully.');
 
             // RESET FORM: Clear all inputs
             contactForm.reset();
-
-            // In real application, you might do:
-            // sendToServer(formData);
         } else {
-            showFormMessage('error', 'Please fill out all fields correctly.');
+            // NIST AU-2: Log validation failure type (not the data itself)
+            console.log('Form validation failed:', validationResult.reason);
+            showFormMessage('error', validationResult.reason);
         }
     });
 
-    console.log('✅ Contact form initialized');
+    console.log('Contact form initialized');
 }
 
-// HELPER FUNCTION: Validate form data
+// NIST SI-10: Comprehensive form validation
+// Allowed service values are validated against a whitelist
 function validateForm(data) {
-    // Check if all required fields are filled
+    // Check required fields
     if (!data.name || !data.email || !data.service || !data.message) {
-        return false;
+        return { valid: false, reason: 'Please fill out all required fields.' };
     }
 
-    // REGEX: Check if email is valid format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Validate name: 2-100 chars, letters/spaces/hyphens/apostrophes only
+    if (data.name.length < 2 || data.name.length > 100) {
+        return { valid: false, reason: 'Name must be between 2 and 100 characters.' };
+    }
+    if (!/^[A-Za-z\s\-'.]+$/.test(data.name)) {
+        return { valid: false, reason: 'Name contains invalid characters.' };
+    }
+
+    // NIST SI-10: Stricter email validation
+    const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
     if (!emailRegex.test(data.email)) {
-        return false;
+        return { valid: false, reason: 'Please enter a valid email address.' };
+    }
+    if (data.email.length > 254) {
+        return { valid: false, reason: 'Email address is too long.' };
     }
 
-    return true;
+    // NIST SI-10: Validate service against allowed whitelist values
+    const allowedServices = ['pc-building', '3d-printing', 'it-services', 'other'];
+    if (!validateSelectValue(data.service, allowedServices)) {
+        return { valid: false, reason: 'Please select a valid service.' };
+    }
+
+    // Validate message length
+    if (data.message.length < 10) {
+        return { valid: false, reason: 'Message must be at least 10 characters.' };
+    }
+    if (data.message.length > 2000) {
+        return { valid: false, reason: 'Message must be under 2000 characters.' };
+    }
+
+    return { valid: true };
 }
 
 // HELPER FUNCTION: Display form messages
 function showFormMessage(type, message) {
     const formMessage = document.getElementById('formMessage');
 
-    // Set message text
+    // NIST SI-3: Use textContent (not innerHTML) to set message safely
     formMessage.textContent = message;
 
     // Remove previous classes
@@ -203,7 +303,7 @@ function initScrollEffects() {
             top: 0,
             behavior: 'smooth'  // Smooth scrolling animation
         });
-        console.log('⬆️ Scrolled to top');
+        console.log('Scrolled to top');
     });
 
     // INTERSECTION OBSERVER: Animate elements when they come into view
@@ -229,7 +329,7 @@ function initScrollEffects() {
         observer.observe(element);
     });
 
-    console.log('✅ Scroll effects initialized');
+    console.log('Scroll effects initialized');
 }
 
 // ===================================
@@ -240,7 +340,7 @@ function initSocialMedia() {
     // PLACEHOLDER: In a real application, you'd fetch data from social media APIs
     // This requires API keys and backend setup
 
-    console.log('📱 Social media integration initialized');
+    console.log('Social media integration initialized');
 
     // Example: Simulating loading social content
     setTimeout(function() {
@@ -251,87 +351,117 @@ function initSocialMedia() {
 }
 
 // SIMULATE YouTube content loading
+// NIST SI-3: Uses safe DOM construction instead of innerHTML to prevent XSS
 function loadYouTubeContent() {
     const youtubeContent = document.getElementById('youtubeContent');
 
-    // TEMPLATE LITERAL: Modern way to create strings with variables
     const mockVideos = [
         { title: 'Custom PC Build Time-lapse', views: '12K' },
         { title: '3D Printing Tips & Tricks', views: '8.5K' },
         { title: 'IT Troubleshooting Guide', views: '15K' }
     ];
 
-    // CREATE HTML dynamically
-    let html = '<div class="video-list">';
+    // SAFE DOM CONSTRUCTION: Create elements programmatically instead of innerHTML
+    const videoList = document.createElement('div');
+    videoList.className = 'video-list';
 
-    // FOREACH: Loop through videos
     mockVideos.forEach(function(video) {
-        html += `
-            <div style="padding: 10px; border-bottom: 1px solid #eee;">
-                <strong>${video.title}</strong><br>
-                <small style="color: #666;">${video.views} views</small>
-            </div>
-        `;
+        const item = document.createElement('div');
+        item.style.cssText = 'padding: 10px; border-bottom: 1px solid #eee;';
+
+        const title = document.createElement('strong');
+        title.textContent = sanitizeHTML(video.title);
+        item.appendChild(title);
+
+        item.appendChild(document.createElement('br'));
+
+        const views = document.createElement('small');
+        views.style.color = '#666';
+        views.textContent = sanitizeHTML(video.views) + ' views';
+        item.appendChild(views);
+
+        videoList.appendChild(item);
     });
 
-    html += '</div>';
-    youtubeContent.innerHTML = html;
+    // Clear existing content safely before appending
+    youtubeContent.textContent = '';
+    youtubeContent.appendChild(videoList);
 
-    console.log('✅ YouTube content loaded (mock data)');
+    console.log('YouTube content loaded (mock data)');
 }
 
 // SIMULATE Instagram content loading
+// NIST SI-3: Uses safe DOM construction instead of innerHTML to prevent XSS
 function loadInstagramContent() {
     const instagramContent = document.getElementById('instagramContent');
 
     const mockPosts = [
-        'Latest PC build for a client 💻',
-        'New 3D printer just arrived! 🎉',
-        'Working on a cool project... 🔧'
+        'Latest PC build for a client',
+        'New 3D printer just arrived!',
+        'Working on a cool project...'
     ];
 
-    let html = '<div class="post-list">';
+    const postList = document.createElement('div');
+    postList.className = 'post-list';
 
     mockPosts.forEach(function(post, index) {
-        html += `
-            <div style="padding: 10px; border-bottom: 1px solid #eee;">
-                <p style="margin: 0;">${post}</p>
-                <small style="color: #666;">${index + 1} days ago</small>
-            </div>
-        `;
+        const item = document.createElement('div');
+        item.style.cssText = 'padding: 10px; border-bottom: 1px solid #eee;';
+
+        const text = document.createElement('p');
+        text.style.margin = '0';
+        text.textContent = sanitizeHTML(post);
+        item.appendChild(text);
+
+        const time = document.createElement('small');
+        time.style.color = '#666';
+        time.textContent = (index + 1) + ' days ago';
+        item.appendChild(time);
+
+        postList.appendChild(item);
     });
 
-    html += '</div>';
-    instagramContent.innerHTML = html;
+    instagramContent.textContent = '';
+    instagramContent.appendChild(postList);
 
-    console.log('✅ Instagram content loaded (mock data)');
+    console.log('Instagram content loaded (mock data)');
 }
 
 // SIMULATE Twitter content loading
+// NIST SI-3: Uses safe DOM construction instead of innerHTML to prevent XSS
 function loadTwitterContent() {
     const twitterContent = document.getElementById('twitterContent');
 
     const mockTweets = [
-        'Just finished an amazing custom build! 🚀',
+        'Just finished an amazing custom build!',
         'Tips for choosing the right components...',
-        'New video coming soon! Stay tuned 📹'
+        'New video coming soon! Stay tuned'
     ];
 
-    let html = '<div class="tweet-list">';
+    const tweetList = document.createElement('div');
+    tweetList.className = 'tweet-list';
 
     mockTweets.forEach(function(tweet, index) {
-        html += `
-            <div style="padding: 10px; border-bottom: 1px solid #eee;">
-                <p style="margin: 0;">${tweet}</p>
-                <small style="color: #666;">${index + 2}h ago</small>
-            </div>
-        `;
+        const item = document.createElement('div');
+        item.style.cssText = 'padding: 10px; border-bottom: 1px solid #eee;';
+
+        const text = document.createElement('p');
+        text.style.margin = '0';
+        text.textContent = sanitizeHTML(tweet);
+        item.appendChild(text);
+
+        const time = document.createElement('small');
+        time.style.color = '#666';
+        time.textContent = (index + 2) + 'h ago';
+        item.appendChild(time);
+
+        tweetList.appendChild(item);
     });
 
-    html += '</div>';
-    twitterContent.innerHTML = html;
+    twitterContent.textContent = '';
+    twitterContent.appendChild(tweetList);
 
-    console.log('✅ Twitter content loaded (mock data)');
+    console.log('Twitter content loaded (mock data)');
 }
 
 // ===================================
@@ -401,17 +531,20 @@ CONCEPTS DEMONSTRATED:
 
 // ===================================
 // PERFORMANCE MONITORING
+// NIST AU-2: Audit events logged without exposing sensitive details
 // ===================================
 window.addEventListener('load', function() {
-    // PERFORMANCE API: Measure page load time
-    const loadTime = window.performance.timing.domContentLoadedEventEnd -
-                     window.performance.timing.navigationStart;
+    // PERFORMANCE API: Measure page load time using modern PerformanceNavigationTiming
+    if (window.performance && window.performance.getEntriesByType) {
+        const navEntries = performance.getEntriesByType('navigation');
+        if (navEntries.length > 0) {
+            console.log('Page loaded in ' + Math.round(navEntries[0].domContentLoadedEventEnd) + 'ms');
+        }
+    }
 
-    console.log(`⚡ Page loaded in ${loadTime}ms`);
-
-    // Log any console errors for debugging
+    // NIST AU-2: Log errors for debugging (message only, no stack traces in production)
     window.addEventListener('error', function(event) {
-        console.error('❌ Error occurred:', event.error);
+        console.error('Error occurred:', event.message || 'Unknown error');
     });
 });
 

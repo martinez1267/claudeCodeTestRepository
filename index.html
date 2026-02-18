@@ -5,8 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Professional computer building, 3D printing, and IT services. Custom builds, repairs, and technical solutions.">
     <title>Martinez Tech Solutions | Custom PC Building & IT Services</title>
+
+    <!-- NIST SC-18: Content Security Policy restricts resource loading origins -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+                   font-src https://cdnjs.cloudflare.com;
+                   img-src 'self' https://via.placeholder.com data:;
+                   script-src 'self';
+                   frame-ancestors 'none';
+                   form-action 'self';
+                   base-uri 'self';">
+
+    <!-- NIST AC-4: Referrer-Policy limits information leakage -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- NIST SI-7: Subresource Integrity ensures CDN resources haven't been tampered with -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb"
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer">
 </head>
 <body>
     <!-- NAVIGATION BAR: Fixed header that stays at top when scrolling -->
@@ -205,7 +224,8 @@
                         <p class="loading-text">Loading latest videos...</p>
                         <!-- Videos will be loaded dynamically -->
                     </div>
-                    <a href="#" class="social-link" id="youtubeLink" target="_blank">
+                    <!-- NIST SC-18: rel=noopener noreferrer prevents reverse tabnapping -->
+                    <a href="#" class="social-link" id="youtubeLink" target="_blank" rel="noopener noreferrer">
                         Visit Channel <i class="fas fa-external-link-alt"></i>
                     </a>
                 </div>
@@ -220,7 +240,7 @@
                         <p class="loading-text">Loading latest posts...</p>
                         <!-- Posts will be loaded dynamically -->
                     </div>
-                    <a href="#" class="social-link" id="instagramLink" target="_blank">
+                    <a href="#" class="social-link" id="instagramLink" target="_blank" rel="noopener noreferrer">
                         Follow Me <i class="fas fa-external-link-alt"></i>
                     </a>
                 </div>
@@ -235,7 +255,7 @@
                         <p class="loading-text">Loading latest tweets...</p>
                         <!-- Tweets will be loaded dynamically -->
                     </div>
-                    <a href="#" class="social-link" id="twitterLink" target="_blank">
+                    <a href="#" class="social-link" id="twitterLink" target="_blank" rel="noopener noreferrer">
                         Follow <i class="fas fa-external-link-alt"></i>
                     </a>
                 </div>
@@ -271,15 +291,24 @@
             <div class="contact-wrapper">
                 <!-- Contact Form -->
                 <div class="contact-form-container">
-                    <form id="contactForm" class="contact-form">
+                    <!-- NIST SI-10: Form inputs constrained with maxlength, pattern, and autocomplete attributes -->
+                    <form id="contactForm" class="contact-form" novalidate>
                         <div class="form-group">
                             <label for="name">Name</label>
-                            <input type="text" id="name" name="name" required placeholder="Your name">
+                            <input type="text" id="name" name="name" required
+                                   placeholder="Your name"
+                                   maxlength="100"
+                                   minlength="2"
+                                   pattern="[A-Za-z\s\-'.]{2,100}"
+                                   autocomplete="name">
                         </div>
 
                         <div class="form-group">
                             <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                            <input type="email" id="email" name="email" required
+                                   placeholder="your.email@example.com"
+                                   maxlength="254"
+                                   autocomplete="email">
                         </div>
 
                         <div class="form-group">
@@ -295,7 +324,10 @@
 
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project..."></textarea>
+                            <textarea id="message" name="message" rows="5" required
+                                      placeholder="Tell me about your project..."
+                                      maxlength="2000"
+                                      minlength="10"></textarea>
                         </div>
 
                         <button type="submit" class="btn btn-primary btn-block">

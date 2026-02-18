@@ -1,0 +1,45 @@
+# ===================================
+# SECURITY HEADERS CONFIGURATION
+# For Netlify / Cloudflare Pages deployment
+#
+# NIST SP 800-53 Control Mappings:
+#   SC-8:  Transmission Confidentiality and Integrity (HSTS)
+#   SC-18: Mobile Code (CSP, X-Content-Type-Options)
+#   SC-28: Protection of Information at Rest (Cache-Control)
+#   AC-4:  Information Flow Enforcement (CORS, Referrer-Policy)
+#   SI-3:  Malicious Code Protection (X-XSS-Protection legacy, CSP)
+#   SI-7:  Software Integrity (X-Content-Type-Options)
+# ===================================
+
+/*
+  # NIST SC-8: Enforce HTTPS for all future requests (1 year)
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+  # NIST SC-18 / SI-3: Content Security Policy
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' https://via.placeholder.com data:; script-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; upgrade-insecure-requests
+
+  # NIST SI-7: Prevent MIME-type sniffing
+  X-Content-Type-Options: nosniff
+
+  # NIST AC-4: Prevent clickjacking by disallowing framing
+  X-Frame-Options: DENY
+
+  # NIST AC-4: Control referrer information leakage
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # NIST AC-4: Restrict browser features not needed by this site
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()
+
+  # NIST SC-28: Prevent caching of sensitive pages
+  Cache-Control: no-store, no-cache, must-revalidate, proxy-revalidate
+
+  # Legacy XSS protection header (for older browsers)
+  X-XSS-Protection: 1; mode=block
+
+  # Prevent DNS prefetch abuse
+  X-DNS-Prefetch-Control: off
+
+  # Cross-Origin policies
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp

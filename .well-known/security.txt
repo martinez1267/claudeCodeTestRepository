@@ -1,0 +1,8 @@
+# Martinez Tech Solutions - Security Contact Information
+# RFC 9116 (https://www.rfc-editor.org/rfc/rfc9116)
+# NIST SP 800-53 Control: IR-7 (Incident Response Assistance)
+
+Contact: mailto:security@martineztech.com
+Preferred-Languages: en
+Canonical: https://martineztech.com/.well-known/security.txt
+Expires: 2027-02-18T00:00:00.000Z

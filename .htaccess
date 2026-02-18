@@ -1,0 +1,65 @@
+# ===================================
+# APACHE SECURITY HEADERS CONFIGURATION
+# NIST SP 800-53 Controls: SC-8, SC-18, SC-28, AC-4, SI-3, SI-7
+# ===================================
+
+# NIST SC-8: Force HTTPS redirect
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # NIST SC-8: Enforce HTTPS for 1 year
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # NIST SC-18 / SI-3: Content Security Policy
+    Header always set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src https://cdnjs.cloudflare.com; img-src 'self' https://via.placeholder.com data:; script-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; upgrade-insecure-requests"
+
+    # NIST SI-7: Prevent MIME-type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # NIST AC-4: Prevent clickjacking
+    Header always set X-Frame-Options "DENY"
+
+    # NIST AC-4: Control referrer information leakage
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # NIST AC-4: Restrict browser features
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+
+    # Legacy XSS protection
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Cross-Origin policies
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+</IfModule>
+
+# Disable server signature / version exposure (NIST SI-11)
+ServerSignature Off
+
+# Prevent directory listing (NIST AC-3)
+Options -Indexes
+
+# Block access to hidden files (dotfiles like .git, .env)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+# Block access to sensitive file types
+<FilesMatch "\.(md|txt|log|bak|config|sql|ini|sh|yml|yaml|json)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+# Allow security.txt to be accessed (standard location)
+<Files "security.txt">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+</Files>

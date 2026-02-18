@@ -29,3 +29,10 @@ yarn.lock
 dist/
 build/
 .cache/
+
+# Security: Never commit secrets or credentials
+*.pem
+*.key
+*.crt
+credentials.json
+secrets.json
